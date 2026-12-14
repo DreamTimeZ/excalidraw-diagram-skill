@@ -12,12 +12,12 @@ scene is read from its '## Drawing' block (LZString-decompressing the default
 theme, and --both writes <name>-light.png and <name>-dark.png in a single run.
 
 Usage:
-    cd .claude/skills/excalidraw-diagram/references
+    cd "<skill directory>/references"
     uv run python render_excalidraw.py <file.excalidraw|file.excalidraw.md> [--output path.png] [--dark | --light | --both] [--scale 2] [--width 1920]
     uv run python render_excalidraw.py --check   # verify the pipeline end to end
 
 First-time setup:
-    cd .claude/skills/excalidraw-diagram/references
+    cd "<skill directory>/references"
     uv sync
     uv run playwright install chromium
 """
@@ -388,7 +388,7 @@ def _render_jobs(
         from playwright.sync_api import sync_playwright
     except ImportError:
         print("ERROR: playwright not installed.", file=sys.stderr)
-        print("Run: cd .claude/skills/excalidraw-diagram/references && uv sync && uv run playwright install chromium", file=sys.stderr)
+        print(f'Run: cd "{Path(__file__).resolve().parent}" && uv sync && uv run playwright install chromium', file=sys.stderr)
         sys.exit(1)
 
     # Read and validate
@@ -441,7 +441,7 @@ def _render_jobs(
         except Exception as e:
             if "Executable doesn't exist" in str(e) or "browserType.launch" in str(e):
                 print("ERROR: Chromium not installed for Playwright.", file=sys.stderr)
-                print("Run: cd .claude/skills/excalidraw-diagram/references && uv run playwright install chromium", file=sys.stderr)
+                print(f'Run: cd "{Path(__file__).resolve().parent}" && uv run playwright install chromium', file=sys.stderr)
                 sys.exit(1)
             raise
 
