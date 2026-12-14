@@ -373,7 +373,7 @@ For clean, professional diagrams:
 ### Stroke Width
 - `strokeWidth: 1` — Thin, elegant. Good for lines, dividers, subtle connections.
 - `strokeWidth: 2` — Standard. Good for shapes and primary arrows.
-- `strokeWidth: 3` — Bold. Use sparingly for emphasis (main flow line, key connections).
+- `strokeWidth: 4` — Bold. Use sparingly for emphasis (main flow line, key connections).
 
 ### Opacity
 **Always use `opacity: 100` for all elements.** Use color, size, and stroke width to create hierarchy instead of transparency.
